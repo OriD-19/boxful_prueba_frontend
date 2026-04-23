@@ -19,10 +19,10 @@ interface PhoneInputProps {
 
 const DEFAULT_COUNTRY_CODES: CountryCodeOption[] = [
     { label: 'US (+1)', value: '+1' },
-    { label: 'MX (+52)', value: '+52' },
-    { label: 'ES (+34)', value: '+34' },
-    { label: 'AR (+54)', value: '+54' },
-    { label: 'CO (+57)', value: '+57' },
+    { label: 'SV (+503)', value: '+503' },
+    { label: 'HN (+504)', value: '+504' },
+    { label: 'GT (+502)', value: '+502' },
+    { label: 'CR (+506)', value: '+506' },
 ];
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
