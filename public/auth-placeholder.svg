@@ -1,0 +1,20 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="720" rx="40" fill="#0F172A"/>
+  <circle cx="252" cy="168" r="120" fill="#4F46E5" fill-opacity="0.85"/>
+  <circle cx="714" cy="564" r="170" fill="#38BDF8" fill-opacity="0.35"/>
+  <rect x="118" y="118" width="320" height="484" rx="28" fill="#111827" stroke="white" stroke-opacity="0.08"/>
+  <rect x="162" y="164" width="132" height="16" rx="8" fill="#E2E8F0" fill-opacity="0.8"/>
+  <rect x="162" y="204" width="212" height="12" rx="6" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="162" y="252" width="260" height="54" rx="16" fill="#1E293B"/>
+  <rect x="162" y="324" width="260" height="54" rx="16" fill="#1E293B"/>
+  <rect x="162" y="396" width="260" height="54" rx="16" fill="#1E293B"/>
+  <rect x="162" y="476" width="164" height="48" rx="16" fill="#4F46E5"/>
+  <rect x="486" y="164" width="276" height="332" rx="28" fill="#F8FAFC"/>
+  <rect x="522" y="208" width="102" height="12" rx="6" fill="#CBD5E1"/>
+  <rect x="522" y="236" width="188" height="20" rx="10" fill="#0F172A" fill-opacity="0.08"/>
+  <rect x="522" y="278" width="188" height="20" rx="10" fill="#0F172A" fill-opacity="0.08"/>
+  <rect x="522" y="320" width="188" height="20" rx="10" fill="#0F172A" fill-opacity="0.08"/>
+  <rect x="522" y="372" width="132" height="42" rx="14" fill="#4F46E5"/>
+  <text x="158" y="614" fill="white" font-family="Arial, sans-serif" font-size="30" font-weight="700">Boxful</text>
+  <text x="158" y="650" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">Operación logística en un solo panel</text>
+</svg>

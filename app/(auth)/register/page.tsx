@@ -1,14 +1,16 @@
-import Link from 'next/link';
-
+import AuthPageShell from '@/components/auth/authPageShell';
 import RegisterForm from '@/components/auth/registerForm';
 
 export default function RegisterPage() {
   return (
-    <section className="space-y-4">
+    <AuthPageShell
+      title="Crea tu cuenta"
+      description="Completa tus datos para empezar a gestionar tu operación desde Boxful."
+      footerText="¿Ya tienes cuenta?"
+      footerLinkHref="/login"
+      footerLinkLabel="Inicia sesión"
+    >
       <RegisterForm />
-      <p>
-        Already have an account? <Link className="underline" href="/login">Sign in</Link>
-      </p>
-    </section>
+    </AuthPageShell>
   );
 }

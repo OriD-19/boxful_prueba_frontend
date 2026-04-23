@@ -13,9 +13,8 @@ export default function DashboardNav() {
     <header className="border-b p-4 flex items-center justify-between">
       <nav className="flex items-center gap-4">
         <Link href="/dashboard">Dashboard</Link>
-        <Link href="/products">Products</Link>
-        <Link href="/orders">Orders</Link>
-        <Link href="/orders/new">Create order</Link>
+        <Link href="/order/new">Crear Orden</Link>
+        <Link href="/orders">Historial</Link>
       </nav>
       <button
         className="border px-3 py-1"

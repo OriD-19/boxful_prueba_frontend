@@ -28,34 +28,36 @@ export default function LoginForm() {
       await login(values);
       router.push('/dashboard');
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Login failed');
+      setSubmitError(error instanceof Error ? error.message : 'No se pudo iniciar sesión');
     }
   });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4 max-w-md">
-      <h1 className="text-2xl font-semibold">Login</h1>
-
       <FormInput
         id="email"
-        label="Email"
+        label="Correo electrónico"
         type="email"
+        autoComplete="email"
+        placeholder="Ingresa tu correo"
         error={errors.email?.message}
         {...register('email')}
       />
 
       <FormInput
         id="password"
-        label="Password"
+        label="Contraseña"
         type="password"
+        autoComplete="current-password"
+        placeholder="Ingresa tu contraseña"
         error={errors.password?.message}
         {...register('password')}
       />
 
       <FormError message={submitError} />
 
-      <SubmitButton loading={isSubmitting} loadingLabel="Signing in...">
-        Sign in
+      <SubmitButton loading={isSubmitting} loadingLabel="Iniciando sesión...">
+        Iniciar sesión
       </SubmitButton>
     </form>
   );

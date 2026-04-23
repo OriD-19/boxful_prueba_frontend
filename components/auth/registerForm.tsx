@@ -28,55 +28,60 @@ export default function RegisterForm() {
       await registerUser(values);
       router.push('/dashboard');
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Register failed');
+      setSubmitError(error instanceof Error ? error.message : 'No se pudo crear la cuenta');
     }
   });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4 max-w-md">
-      <h1 className="text-2xl font-semibold">Register</h1>
-
       <FormInput
         id="firstName"
-        label="First name"
+        label="Nombre"
+        placeholder="Ingresa tu nombre"
         error={errors.firstName?.message}
         {...register('firstName')}
       />
 
       <FormInput
         id="lastName"
-        label="Last name"
+        label="Apellido"
+        placeholder="Ingresa tu apellido"
         error={errors.lastName?.message}
         {...register('lastName')}
       />
 
       <FormInput
         id="email"
-        label="Email"
+        label="Correo electrónico"
         type="email"
+        autoComplete="email"
+        placeholder="Ingresa tu correo"
         error={errors.email?.message}
         {...register('email')}
       />
 
       <FormInput
         id="password"
-        label="Password"
+        label="Contraseña"
         type="password"
+        autoComplete="new-password"
+        placeholder="Crea una contraseña"
         error={errors.password?.message}
         {...register('password')}
       />
 
       <FormInput
         id="whatsappNumber"
-        label="Whatsapp number"
+        label="Número de WhatsApp"
+        placeholder="Ingresa tu número"
         error={errors.whatsappNumber?.message}
         {...register('whatsappNumber')}
       />
 
       <FormError message={submitError} />
 
-      <SubmitButton loading={isSubmitting} loadingLabel="Creating account...">
-        Create account
+      <SubmitButton loading={isSubmitting} loadingLabel="Creando cuenta...">
+        Crear cuenta
       </SubmitButton>
     </form>
   );
