@@ -57,6 +57,20 @@ function normalizeText(value?: string) {
   return (value ?? '').toLowerCase().trim();
 }
 
+function escapeCsvValue(value: string | number) {
+  const normalized = String(value);
+
+  if (normalized.includes('"')) {
+    return `"${normalized.replace(/"/g, '""')}"`;
+  }
+
+  if (normalized.includes(',') || normalized.includes('\n')) {
+    return `"${normalized}"`;
+  }
+
+  return normalized;
+}
+
 export default function OrderList({ orders }: OrderListProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [createdAtDate, setCreatedAtDate] = useState('');
@@ -99,6 +113,52 @@ export default function OrderList({ orders }: OrderListProps) {
     return <p className="ui-field-help">No hay órdenes registradas.</p>;
   }
 
+  const exportToCsv = () => {
+    if (filteredOrders.length === 0) {
+      return;
+    }
+
+    const headers = [
+      'No. de orden',
+      'Nombre',
+      'Apellidos',
+      'Departamento',
+      'Municipio',
+      'Paquetes en orden',
+      'Fecha de creacion',
+    ];
+
+    const rows = filteredOrders.map((order) => {
+      const names = splitRecipientName(order);
+
+      return [
+        order.id,
+        names.firstName,
+        names.lastName,
+        order.department ?? '-',
+        order.municipality ?? '-',
+        getTotalItems(order),
+        formatCreatedAt(order.createdAt),
+      ];
+    });
+
+    const csvContent = [headers, ...rows]
+      .map((row) => row.map((value) => escapeCsvValue(value)).join(','))
+      .join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const dateSuffix = new Date().toISOString().slice(0, 10);
+
+    link.href = url;
+    link.setAttribute('download', `historial-ordenes-${dateSuffix}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -116,6 +176,14 @@ export default function OrderList({ orders }: OrderListProps) {
           onChange={(event) => setCreatedAtDate(event.target.value)}
           aria-label="Filtrar por fecha de creación"
         />
+        <button
+          type="button"
+          className="ui-action-secondary px-4 py-3"
+          onClick={exportToCsv}
+          disabled={filteredOrders.length === 0}
+        >
+          Descargar ordenes
+        </button>
       </div>
 
       <div className="overflow-x-auto rounded-card border border-border-soft bg-surface shadow-panel">
