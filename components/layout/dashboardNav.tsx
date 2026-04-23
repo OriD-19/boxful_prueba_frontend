@@ -3,14 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useRouter } from 'next/navigation';
-
-import { useAuth } from '@/hooks/useAuth';
 
 export default function DashboardNav() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { logout } = useAuth();
 
   const navigationItems = [
     {
