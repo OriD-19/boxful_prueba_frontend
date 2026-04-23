@@ -30,7 +30,7 @@ export default function RegisterForm() {
     defaultValues: {
       confirmPassword: '',
       sex: 'MALE',
-      birthdate: '',
+      birthDate: '',
       whatsappNumber: '',
     },
   });
@@ -48,7 +48,7 @@ export default function RegisterForm() {
       const { confirmPassword, ...payload } = values;
       void confirmPassword;
       await registerUser(payload);
-      router.push('/dashboard');
+      router.push('/orders/new');
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'No se pudo crear la cuenta');
     }
@@ -121,10 +121,10 @@ export default function RegisterForm() {
 
         <Controller
           control={control}
-          name="birthdate"
+          name="birthDate"
           render={({ field }) => (
             <DatePickerInput
-              id="birthdate"
+              id="birthDate"
               label="Fecha de nacimiento"
               placeholder="Selecciona tu fecha de nacimiento"
               value={field.value ? dayjs(field.value) : null}

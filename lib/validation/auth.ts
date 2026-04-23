@@ -20,7 +20,7 @@ export const registerSchema = z.object({
   sex: z.enum(['MALE', 'FEMALE', 'OTHER'], {
     message: 'Selecciona el sexo',
   }),
-  birthdate: z.string().optional(),
+  birthDate: z.string().optional(),
   whatsappNumber: z
     .string()
     .min(8, 'Ingresa un número de WhatsApp válido')

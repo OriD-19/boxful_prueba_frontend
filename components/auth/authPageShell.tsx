@@ -1,6 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 
 interface AuthPageShellProps {
   title: string;
@@ -19,6 +22,17 @@ export default function AuthPageShell({
   footerLinkHref,
   footerLinkLabel,
 }: AuthPageShellProps) {
+  const carouselImages = ['/carousel1.jpg', '/carousel2.jpg', '/carousel3.jpg'];
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveImageIndex((currentIndex) => (currentIndex + 1) % carouselImages.length);
+    }, 10_000);
+
+    return () => window.clearInterval(intervalId);
+  }, [carouselImages.length]);
+
   return (
     <main className="ui-page">
       <div className="ui-split-layout">
@@ -56,14 +70,32 @@ export default function AuthPageShell({
 
             <div className="flex justify-center">
               <div className="w-full max-w-[28rem] rounded-card border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur">
-                <Image
-                  src="/auth-placeholder.svg"
-                  alt="Vista previa ilustrativa de la plataforma"
-                  width={960}
-                  height={720}
-                  className="h-auto w-full rounded-card object-cover"
-                  priority
-                />
+                <div className="relative overflow-hidden rounded-card">
+                  <Image
+                    src={carouselImages[activeImageIndex]}
+                    alt={`Vista previa ${activeImageIndex + 1} de la plataforma`}
+                    width={960}
+                    height={720}
+                    className="h-auto w-full object-cover"
+                    priority
+                  />
+                </div>
+
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  {carouselImages.map((image, index) => (
+                    <button
+                      key={image}
+                      type="button"
+                      aria-label={`Mostrar imagen ${index + 1}`}
+                      aria-pressed={index === activeImageIndex}
+                      onClick={() => setActiveImageIndex(index)}
+                      className={[
+                        'h-2 rounded-full transition-all',
+                        index === activeImageIndex ? 'w-8 bg-[#FF3401]' : 'w-2 bg-white',
+                      ].join(' ')}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
