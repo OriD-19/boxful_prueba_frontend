@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 
 import { useAuth } from '@/hooks/useAuth';
 import { type LoginSchema, loginSchema } from '@/lib/validation/auth';
+import { FormError, FormInput, SubmitButton } from '@/components/ui/form';
 
 export default function LoginForm() {
   const router = useRouter();
@@ -35,23 +36,27 @@ export default function LoginForm() {
     <form onSubmit={onSubmit} className="space-y-4 max-w-md">
       <h1 className="text-2xl font-semibold">Login</h1>
 
-      <div>
-        <label htmlFor="email">Email</label>
-        <input id="email" type="email" {...register('email')} className="border p-2 w-full" />
-        {errors.email && <p className="text-red-600 text-sm">{errors.email.message}</p>}
-      </div>
+      <FormInput
+        id="email"
+        label="Email"
+        type="email"
+        error={errors.email?.message}
+        {...register('email')}
+      />
 
-      <div>
-        <label htmlFor="password">Password</label>
-        <input id="password" type="password" {...register('password')} className="border p-2 w-full" />
-        {errors.password && <p className="text-red-600 text-sm">{errors.password.message}</p>}
-      </div>
+      <FormInput
+        id="password"
+        label="Password"
+        type="password"
+        error={errors.password?.message}
+        {...register('password')}
+      />
 
-      {submitError && <p className="text-red-600 text-sm">{submitError}</p>}
+      <FormError message={submitError} />
 
-      <button type="submit" disabled={isSubmitting} className="border px-4 py-2">
-        {isSubmitting ? 'Signing in...' : 'Sign in'}
-      </button>
+      <SubmitButton loading={isSubmitting} loadingLabel="Signing in...">
+        Sign in
+      </SubmitButton>
     </form>
   );
 }

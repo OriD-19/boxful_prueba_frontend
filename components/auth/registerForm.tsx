@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 
 import { useAuth } from '@/hooks/useAuth';
 import { type RegisterSchema, registerSchema } from '@/lib/validation/auth';
+import { FormError, FormInput, SubmitButton } from '@/components/ui/form';
 
 export default function RegisterForm() {
   const router = useRouter();
@@ -35,40 +36,48 @@ export default function RegisterForm() {
     <form onSubmit={onSubmit} className="space-y-4 max-w-md">
       <h1 className="text-2xl font-semibold">Register</h1>
 
-      <div>
-        <label htmlFor="firstName">First name</label>
-        <input id="firstName" {...register('firstName')} className="border p-2 w-full" />
-        {errors.firstName && <p className="text-red-600 text-sm">{errors.firstName.message}</p>}
-      </div>
+      <FormInput
+        id="firstName"
+        label="First name"
+        error={errors.firstName?.message}
+        {...register('firstName')}
+      />
 
-      <div>
-        <label htmlFor="lastName">Last name</label>
-        <input id="lastName" {...register('lastName')} className="border p-2 w-full" />
-        {errors.lastName && <p className="text-red-600 text-sm">{errors.lastName.message}</p>}
-      </div>
+      <FormInput
+        id="lastName"
+        label="Last name"
+        error={errors.lastName?.message}
+        {...register('lastName')}
+      />
 
-      <div>
-        <label htmlFor="email">Email</label>
-        <input id="email" type="email" {...register('email')} className="border p-2 w-full" />
-        {errors.email && <p className="text-red-600 text-sm">{errors.email.message}</p>}
-      </div>
+      <FormInput
+        id="email"
+        label="Email"
+        type="email"
+        error={errors.email?.message}
+        {...register('email')}
+      />
 
-      <div>
-        <label htmlFor="password">Password</label>
-        <input id="password" type="password" {...register('password')} className="border p-2 w-full" />
-        {errors.password && <p className="text-red-600 text-sm">{errors.password.message}</p>}
-      </div>
+      <FormInput
+        id="password"
+        label="Password"
+        type="password"
+        error={errors.password?.message}
+        {...register('password')}
+      />
 
-      <div>
-        <label htmlFor="whatsappNumber">Whatsapp number</label>
-        <input id="whatsappNumber" {...register('whatsappNumber')} className="border p-2 w-full" />
-      </div>
+      <FormInput
+        id="whatsappNumber"
+        label="Whatsapp number"
+        error={errors.whatsappNumber?.message}
+        {...register('whatsappNumber')}
+      />
 
-      {submitError && <p className="text-red-600 text-sm">{submitError}</p>}
+      <FormError message={submitError} />
 
-      <button type="submit" disabled={isSubmitting} className="border px-4 py-2">
-        {isSubmitting ? 'Creating account...' : 'Create account'}
-      </button>
+      <SubmitButton loading={isSubmitting} loadingLabel="Creating account...">
+        Create account
+      </SubmitButton>
     </form>
   );
 }
