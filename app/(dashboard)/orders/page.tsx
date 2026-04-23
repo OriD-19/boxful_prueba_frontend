@@ -37,22 +37,6 @@ export default function OrdersPage() {
       </div>
 
       <OrderList orders={response.data} />
-
-      <div className="flex gap-2">
-        <button className="ui-action-secondary px-3 py-1" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-          Anterior
-        </button>
-        <span className="ui-field-help">
-          Página {page} de {totalPages}
-        </span>
-        <button
-          className="ui-action-secondary px-3 py-1"
-          disabled={page >= totalPages}
-          onClick={() => setPage((p) => p + 1)}
-        >
-          Siguiente
-        </button>
-      </div>
     </section>
   );
 }

@@ -3,11 +3,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
 import { FormError, FormInput, FormTextarea, SubmitButton } from '@/components/ui/form';
+import PhoneInput from '@/components/ui/phoneInput';
 import { ordersApi } from '@/lib/api/orders';
 import { productsApi } from '@/lib/api/products';
 import {
@@ -49,6 +50,23 @@ const defaultProductValues: z.input<typeof orderProductDraftSchema> = {
   quantity: 1,
 };
 
+const EL_SALVADOR_DEPARTMENTS = [
+  'San Salvador',
+  'Santa Ana',
+  'San Miguel',
+  'Sonsonate',
+  'Morazan',
+  'La Union',
+  'La Libertad',
+  'Cabanas',
+  'Cuscatlan',
+  'San Vicente',
+  'Ahuachapan',
+  'La Paz',
+  'Usulutan',
+  'Chalatenango',
+] as const;
+
 function formatProductSize(product: Product) {
   if (product.length && product.width && product.height) {
     return `${product.length} x ${product.width} x ${product.height} cm`;
@@ -64,6 +82,8 @@ export default function OrderForm() {
   const [generalValues, setGeneralValues] = useState<OrderGeneralStepValues | null>(null);
   const [items, setItems] = useState<WizardItem[]>([]);
   const [wizardError, setWizardError] = useState<string | null>(null);
+  const [phoneCountryCode, setPhoneCountryCode] = useState('+503');
+  const [phoneNumber, setPhoneNumber] = useState('');
 
   const generalForm = useForm<z.input<typeof orderGeneralStepSchema>, undefined, z.output<typeof orderGeneralStepSchema>>({
     resolver: zodResolver(orderGeneralStepSchema),
@@ -76,6 +96,13 @@ export default function OrderForm() {
   });
 
   const isCod = useWatch({ control: generalForm.control, name: 'isCod' });
+
+  useEffect(() => {
+    generalForm.setValue('representativePhone', `${phoneCountryCode}${phoneNumber}`, {
+      shouldDirty: phoneNumber.length > 0,
+      shouldValidate: false,
+    });
+  }, [generalForm, phoneCountryCode, phoneNumber]);
 
   const orderMutation = useMutation({
     mutationFn: (payload: CreateOrderPayload) => ordersApi.create(payload),
@@ -238,13 +265,21 @@ export default function OrderForm() {
               {...generalForm.register('representativeLastName')}
             />
 
-            <FormInput
-              id="representativePhone"
-              label="Teléfono"
-              placeholder="+50379990000"
-              error={generalForm.formState.errors.representativePhone?.message}
-              {...generalForm.register('representativePhone')}
-            />
+            <div className="space-y-1">
+              <PhoneInput
+                id="representativePhone"
+                label="Teléfono"
+                placeholder="77777777"
+                countryCode={phoneCountryCode}
+                value={phoneNumber}
+                onCountryCodeChange={setPhoneCountryCode}
+                onPhoneChange={setPhoneNumber}
+              />
+              <input type="hidden" {...generalForm.register('representativePhone')} />
+              {generalForm.formState.errors.representativePhone?.message ? (
+                <p className="text-sm text-red-600">{generalForm.formState.errors.representativePhone.message}</p>
+              ) : null}
+            </div>
 
             <div className="md:col-span-2">
               <FormInput
@@ -256,13 +291,29 @@ export default function OrderForm() {
               />
             </div>
 
-            <FormInput
-              id="department"
-              label="Departamento"
-              placeholder="San Salvador"
-              error={generalForm.formState.errors.department?.message}
-              {...generalForm.register('department')}
-            />
+            <div className="space-y-1">
+              <label htmlFor="department" className="ui-field-label">
+                Departamento
+              </label>
+              <select
+                id="department"
+                className="ui-input"
+                defaultValue=""
+                {...generalForm.register('department')}
+              >
+                <option value="" disabled>
+                  Selecciona un departamento
+                </option>
+                {EL_SALVADOR_DEPARTMENTS.map((department) => (
+                  <option key={department} value={department}>
+                    {department}
+                  </option>
+                ))}
+              </select>
+              {generalForm.formState.errors.department?.message ? (
+                <p className="text-sm text-red-600">{generalForm.formState.errors.department.message}</p>
+              ) : null}
+            </div>
 
             <FormInput
               id="municipality"
