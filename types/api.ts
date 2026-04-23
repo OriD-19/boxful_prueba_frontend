@@ -40,7 +40,10 @@ export interface User {
 export interface Product {
   id: string;
   name: string;
-  dimensions: string;
+  dimensions?: string;
+  length?: number;
+  width?: number;
+  height?: number;
   weight: number;
   createdAt?: string;
   updatedAt?: string;
@@ -48,7 +51,10 @@ export interface Product {
 
 export interface ProductPayload {
   name: string;
-  dimensions: string;
+  dimensions?: string;
+  length?: number;
+  width?: number;
+  height?: number;
   weight: number;
 }
 
@@ -58,27 +64,51 @@ export interface OrderProductItem {
 }
 
 export interface CreateOrderPayload {
-  pickupAddress: string;
-  recipientName: string;
-  recipientPhone: string;
+  collectionAddress: string;
+  scheduledDate: string;
+  representativeFirstName: string;
+  representativeLastName: string;
+  representativeEmail: string;
+  representativePhone: string;
+  recipientAddress: string;
+  department: string;
+  municipality: string;
+  landmark: string;
+  additionalInstructions?: string;
   isCod: boolean;
   codAmount?: number;
-  products: OrderProductItem[];
+  items: OrderProductItem[];
 }
 
 export interface Order {
   id: string;
   status: OrderStatus;
-  pickupAddress: string;
-  recipientName: string;
-  recipientPhone: string;
+  collectionAddress?: string;
+  scheduledDate?: string;
+  representativeFirstName?: string;
+  representativeLastName?: string;
+  representativeEmail?: string;
+  representativePhone?: string;
+  recipientAddress?: string;
+  department?: string;
+  municipality?: string;
+  landmark?: string;
+  additionalInstructions?: string;
+  pickupAddress?: string;
+  recipientName?: string;
+  recipientPhone?: string;
   isCod: boolean;
   codAmount?: number;
   actualAmountCollected?: number;
   shippingCost?: number;
   codFee?: number;
   amountToSettle?: number;
-  products: Array<{
+  items?: Array<{
+    productId: string;
+    quantity: number;
+    product?: Product;
+  }>;
+  products?: Array<{
     productId: string;
     quantity: number;
     product?: Product;

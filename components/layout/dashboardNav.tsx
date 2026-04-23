@@ -12,8 +12,8 @@ export default function DashboardNav() {
   return (
     <header className="border-b p-4 flex items-center justify-between">
       <nav className="flex items-center gap-4">
-        <Link href="/dashboard">Dashboard</Link>
-        <Link href="/order/new">Crear Orden</Link>
+        <Link href="/dashboard">Tablero</Link>
+        <Link href="/orders/new">Crear envío</Link>
         <Link href="/orders">Historial</Link>
       </nav>
       <button
@@ -23,7 +23,7 @@ export default function DashboardNav() {
           router.push('/login');
         }}
       >
-        Logout
+        Cerrar sesión
       </button>
     </header>
   );
