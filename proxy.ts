@@ -18,7 +18,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (isAuthPage && accessToken) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
+    return NextResponse.redirect(new URL('/orders/new', request.url));
   }
 
   return NextResponse.next();

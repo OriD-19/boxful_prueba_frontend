@@ -26,7 +26,7 @@ export default function LoginForm() {
     setSubmitError(null);
     try {
       await login(values);
-      router.push('/dashboard');
+      router.push('/orders/new');
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'No se pudo iniciar sesión');
     }
