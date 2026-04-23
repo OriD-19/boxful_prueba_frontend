@@ -173,8 +173,8 @@ export default function OrderForm() {
       <div className="space-y-2">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Crear un envío</p>
         <h1 className="text-3xl font-semibold text-slate-900">Crea una orden</h1>
-        <p className="max-w-3xl text-sm leading-6 text-slate-500">
-          Completa primero los datos generales de la orden y luego agrega los productos que quieres enviar.
+        <p className="text-sm leading-6 text-slate-500">
+          Dale una ventaja competitiva a tu negocio con entregas <span className="font-bold">el mismo día</span> (Área Metropolitana) y <span className="font-bold">el día siguiente</span> a nivel nacional.
         </p>
       </div>
 
@@ -190,6 +190,9 @@ export default function OrderForm() {
       <FormError message={wizardError} />
 
       {step === 1 ? (
+        <>
+        <h2 className='text-xl font-semibold text-slate-900'>Completa los datos</h2>
+
         <form onSubmit={handleGeneralSubmit} className="space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="md:col-span-2">
@@ -325,6 +328,7 @@ export default function OrderForm() {
             </SubmitButton>
           </div>
         </form>
+        </>
       ) : (
         <div className="space-y-6">
           <form onSubmit={handleAddProduct} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
