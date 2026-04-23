@@ -20,7 +20,7 @@ export default function DashboardNav() {
     {
       href: '/orders',
       label: 'Historial',
-      isActive: pathname === '/orders' || pathname.startsWith('/orders/'),
+      isActive: pathname === '/orders',
     },
   ];
 
@@ -46,9 +46,9 @@ export default function DashboardNav() {
             href={item.href}
             aria-current={item.isActive ? 'page' : undefined}
             className={[
-              'group flex items-center rounded-2xl border px-4 py-3 text-sm font-medium transition',
+              'group flex items-center rounded-lg px-4 py-3 text-sm font-medium transition',
               item.isActive
-                ? 'border-accent bg-accent/10 text-accent shadow-[0_10px_24px_rgba(46,73,206,0.12)]'
+                ? 'color-white border-accent bg-accent/10 text-accent shadow-[0_10px_24px_rgba(46,73,206,0.12)]'
                 : 'border-transparent text-text-secondary hover:border-border-soft hover:bg-surface-muted hover:text-text-primary',
             ].join(' ')}
           >

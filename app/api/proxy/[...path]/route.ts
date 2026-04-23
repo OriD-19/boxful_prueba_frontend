@@ -3,14 +3,11 @@ import { NextResponse } from 'next/server';
 
 import { backendRequest } from '@/lib/api/server';
 import { ACCESS_TOKEN_COOKIE } from '@/lib/auth/cookies';
+import { refreshSessionFromCookies } from '@/lib/auth/refreshSession';
 
 async function forward(request: Request, pathSegments: string[]) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
-
-  if (!accessToken) {
-    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
-  }
+  const getAccessToken = () => cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
 
   const url = new URL(request.url);
   const path = `/${pathSegments.join('/')}${url.search}`;
@@ -24,11 +21,18 @@ async function forward(request: Request, pathSegments: string[]) {
     }
   }
 
-  const response = await backendRequest(path, {
+  const sendRequest = (accessToken?: string) =>
+    backendRequest(path, {
     method: request.method,
     body,
     accessToken,
   });
+
+  let response = await sendRequest(getAccessToken());
+
+  if (response.status === 401 && (await refreshSessionFromCookies())) {
+    response = await sendRequest(getAccessToken());
+  }
 
   const text = await response.text();
   const contentType = response.headers.get('content-type') ?? 'application/json';

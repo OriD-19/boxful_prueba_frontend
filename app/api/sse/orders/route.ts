@@ -3,22 +3,30 @@ import { NextResponse } from 'next/server';
 
 import { BACKEND_API_BASE_URL } from '@/lib/api/config';
 import { ACCESS_TOKEN_COOKIE } from '@/lib/auth/cookies';
+import { refreshSessionFromCookies } from '@/lib/auth/refreshSession';
 
 export async function GET() {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
+  const getAccessToken = () => cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
 
-  if (!accessToken) {
+  if (!getAccessToken() && !(await refreshSessionFromCookies())) {
     return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
-  const response = await fetch(`${BACKEND_API_BASE_URL}/orders/events/stream`, {
+  const openStream = (accessToken?: string) =>
+    fetch(`${BACKEND_API_BASE_URL}/orders/events/stream`, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
       Accept: 'text/event-stream',
     },
     cache: 'no-store',
   });
+
+  let response = await openStream(getAccessToken());
+
+  if (response.status === 401 && (await refreshSessionFromCookies())) {
+    response = await openStream(getAccessToken());
+  }
 
   if (!response.ok || !response.body) {
     const text = await response.text();
