@@ -20,21 +20,21 @@ export default function AuthPageShell({
   footerLinkLabel,
 }: AuthPageShellProps) {
   return (
-    <main className="min-h-screen bg-[#f5f6fb] text-slate-900">
-      <div className="flex min-h-screen">
-        <section className="flex w-full max-w-[56rem] flex-col justify-center bg-white px-10 py-12 shadow-[0_0_40px_rgba(15,23,42,0.04)]">
+    <main className="ui-page">
+      <div className="ui-split-layout">
+        <section className="flex w-full max-w-[56rem] flex-col justify-center ui-panel px-10 py-12 shadow-[0_0_40px_rgba(15,23,42,0.04)]">
           <div className="mx-auto w-full max-w-xl">
             <div className="mb-8">
-              <p className="mb-2 text-sm font-medium text-slate-500">Boxful</p>
-              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{title}</h1>
-              <p className="mt-3 text-base text-slate-500">{description}</p>
+              <p className="mb-2 text-sm font-medium text-text-secondary">Boxful</p>
+              <h1 className="ui-title">{title}</h1>
+              <p className="ui-subtitle mt-3">{description}</p>
             </div>
 
             {children}
 
-            <p className="mt-6 text-sm text-slate-500">
+            <p className="mt-6 text-sm text-text-secondary">
               {footerText}{' '}
-              <Link href={footerLinkHref} className="font-medium text-indigo-600 underline-offset-4 hover:underline">
+              <Link href={footerLinkHref} className="ui-link-accent">
                 {footerLinkLabel}
               </Link>
             </p>
@@ -55,13 +55,13 @@ export default function AuthPageShell({
             </div>
 
             <div className="flex justify-center">
-              <div className="w-full max-w-[28rem] rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur">
+              <div className="w-full max-w-[28rem] rounded-card border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur">
                 <Image
                   src="/auth-placeholder.svg"
                   alt="Vista previa ilustrativa de la plataforma"
                   width={960}
                   height={720}
-                  className="h-auto w-full rounded-[1.5rem] object-cover"
+                  className="h-auto w-full rounded-card object-cover"
                   priority
                 />
               </div>

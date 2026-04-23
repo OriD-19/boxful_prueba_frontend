@@ -16,25 +16,26 @@ export interface DatePickerInputProps {
 const DatePickerInput: React.FC<DatePickerInputProps> = ({
   label,
   id = 'date',
-  placeholder = 'Select date',
+  placeholder = 'Selecciona una fecha',
   value,
   disabled = false,
   required = false,
   onDateChange,
 }) => {
   return (
-    <div className="mb-4">
-      <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={id}>
+    <div className="space-y-1">
+      <label className="ui-field-label" htmlFor={id}>
         {label}
       </label>
 
       <DatePicker
-        className="w-full"
+        className="ui-ant-picker"
         disabled={disabled}
         id={id}
         onChange={onDateChange}
         placeholder={placeholder}
         required={required}
+        style={{ width: '100%', height: '1.8rem' }}
         value={value}
       />
     </div>

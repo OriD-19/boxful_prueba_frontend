@@ -17,7 +17,7 @@ export interface RegisterPayload {
   email: string;
   password: string;
   sex?: 'MALE' | 'FEMALE' | 'OTHER';
-  birthDate?: string;
+  birthdate?: string;
   whatsappNumber?: string;
 }
 
@@ -32,7 +32,7 @@ export interface User {
   lastName: string;
   email: string;
   sex?: 'MALE' | 'FEMALE' | 'OTHER';
-  birthDate?: string;
+  birthdate?: string;
   whatsappNumber?: string;
   totalAmountToSettle: number;
 }

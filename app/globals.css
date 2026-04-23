@@ -1,5 +1,101 @@
 @import "tailwindcss";
 
-body {
-  background: #F8F9FA;
+@theme {
+  --color-accent: #2E49CE;
+  --color-page: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F5F6FB;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border-soft: #E5E7EB;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-card: 1.5rem;
+  --shadow-panel: 0 0 40px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-text-primary antialiased;
+  }
+}
+
+@layer utilities {
+  .ui-page {
+    @apply min-h-screen bg-page text-text-primary;
+  }
+
+  .ui-split-layout {
+    @apply flex min-h-screen;
+  }
+
+  .ui-panel {
+    @apply bg-surface;
+  }
+
+  .ui-card {
+    @apply rounded-card border border-border-soft bg-surface shadow-panel;
+  }
+
+  .ui-surface-muted {
+    @apply bg-surface-muted;
+  }
+
+  .ui-title {
+    @apply text-3xl font-semibold tracking-tight text-text-primary;
+  }
+
+  .ui-subtitle {
+    @apply text-base leading-7 text-text-secondary;
+  }
+
+  .ui-section-title {
+    @apply text-xl font-semibold text-text-primary;
+  }
+
+  .ui-field-label {
+    @apply block text-sm font-medium text-text-primary;
+  }
+
+  .ui-field-help {
+    @apply text-sm text-text-secondary;
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-border-soft bg-surface px-4 py-3 text-sm text-text-primary shadow-sm outline-none transition placeholder:text-text-secondary/70 focus:border-accent focus:ring-2 focus:ring-accent/15;
+  }
+
+  .ui-ant-picker.ant-picker {
+    @apply flex w-full items-center rounded-xl border border-border-soft bg-surface px-4 py-3 text-sm text-text-primary shadow-sm outline-none transition;
+  }
+
+  .ui-ant-picker.ant-picker {
+    min-height: 50px;
+    width: 100% !important;
+  }
+
+  .ui-ant-picker.ant-picker.ant-picker-focused {
+    @apply border-accent ring-2 ring-accent/15;
+  }
+
+  .ui-ant-picker .ant-picker-input > input {
+    @apply text-sm text-text-primary placeholder:text-text-secondary/70;
+  }
+
+  .ui-ant-picker .ant-picker-suffix {
+    color: var(--color-text-secondary);
+  }
+
+  .ui-action {
+    @apply inline-flex items-center justify-center rounded-lg border border-accent bg-accent px-4 py-2 font-medium text-white transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .ui-action-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-border-soft bg-surface px-4 py-2 font-medium text-text-primary transition hover:border-accent hover:text-accent;
+  }
+
+  .ui-link-accent {
+    @apply font-medium text-accent underline-offset-4 hover:underline;
+  }
 }

@@ -8,11 +8,11 @@ interface FormTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> 
 export default function FormTextarea({ label, error, id, className = '', ...props }: FormTextareaProps) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={id} className="ui-field-label">
         {label}
       </label>
-      <textarea id={id} className={`border p-2 w-full rounded ${className}`.trim()} {...props} />
-      {error ? <p className="text-red-600 text-sm">{error}</p> : null}
+      <textarea id={id} className={`ui-input min-h-28 resize-y ${className}`.trim()} {...props} />
+      {error ? <p className="text-sm text-red-600">{error}</p> : null}
     </div>
   );
 }

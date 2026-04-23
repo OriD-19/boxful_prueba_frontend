@@ -16,13 +16,13 @@ export default function OrdersPage() {
   useOrderStream(true);
 
   if (ordersQuery.isLoading) {
-    return <p>Loading orders...</p>;
+    return <p className="ui-field-help">Cargando órdenes...</p>;
   }
 
   const response = ordersQuery.data;
 
   if (!response) {
-    return <p>Unable to load orders.</p>;
+    return <p className="ui-field-help">No se pudieron cargar las órdenes.</p>;
   }
 
   const totalPages = Math.max(1, Math.ceil(response.total / response.pageSize));
@@ -30,25 +30,27 @@ export default function OrdersPage() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Orders</h1>
-        <Link href="/orders/new" className="border px-3 py-1">Create order</Link>
+        <h1 className="ui-section-title">Órdenes</h1>
+        <Link href="/orders/new" className="ui-action px-3 py-1">
+          Crear envío
+        </Link>
       </div>
 
       <OrderList orders={response.data} />
 
       <div className="flex gap-2">
-        <button className="border px-3 py-1" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-          Previous
+        <button className="ui-action-secondary px-3 py-1" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+          Anterior
         </button>
-        <span>
-          Page {page} of {totalPages}
+        <span className="ui-field-help">
+          Página {page} de {totalPages}
         </span>
         <button
-          className="border px-3 py-1"
+          className="ui-action-secondary px-3 py-1"
           disabled={page >= totalPages}
           onClick={() => setPage((p) => p + 1)}
         >
-          Next
+          Siguiente
         </button>
       </div>
     </section>

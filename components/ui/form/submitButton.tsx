@@ -18,7 +18,7 @@ export default function SubmitButton({
     <button
       type="submit"
       disabled={disabled || loading}
-      className={`border px-4 py-2 rounded ${className}`.trim()}
+      className={`ui-action ${className}`.trim()}
       {...props}
     >
       {loading ? loadingLabel : children}

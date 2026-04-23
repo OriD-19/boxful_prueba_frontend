@@ -33,7 +33,7 @@ export default function LoginForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 max-w-md">
+    <form onSubmit={onSubmit} className="space-y-4 flex flex-col">
       <FormInput
         id="email"
         label="Correo electrónico"
@@ -55,6 +55,9 @@ export default function LoginForm() {
       />
 
       <FormError message={submitError} />
+
+        {/* Separator between inputs and submit */}
+        <div className="border-t border-border-soft my-4" />
 
       <SubmitButton loading={isSubmitting} loadingLabel="Iniciando sesión...">
         Iniciar sesión

@@ -10,14 +10,20 @@ export default function DashboardNav() {
   const { logout } = useAuth();
 
   return (
-    <header className="border-b p-4 flex items-center justify-between">
+    <header className="flex items-center justify-between border-b border-border-soft bg-surface px-4 py-4 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
       <nav className="flex items-center gap-4">
-        <Link href="/dashboard">Tablero</Link>
-        <Link href="/orders/new">Crear envío</Link>
-        <Link href="/orders">Historial</Link>
+        <Link href="/dashboard" className="ui-link-accent">
+          Tablero
+        </Link>
+        <Link href="/orders/new" className="ui-link-accent">
+          Crear envío
+        </Link>
+        <Link href="/orders" className="ui-link-accent">
+          Historial
+        </Link>
       </nav>
       <button
-        className="border px-3 py-1"
+        className="ui-action px-3 py-1 text-sm"
         onClick={async () => {
           await logout();
           router.push('/login');

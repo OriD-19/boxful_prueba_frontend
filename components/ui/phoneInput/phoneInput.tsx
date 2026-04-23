@@ -27,7 +27,7 @@ const DEFAULT_COUNTRY_CODES: CountryCodeOption[] = [
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
     label,
-    placeholder = 'Phone number',
+    placeholder = 'Número de teléfono',
     id = 'phone',
     name = 'phone',
     value = '',
@@ -48,15 +48,15 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     };
 
     return (
-        <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={id}>
+        <div className="space-y-1">
+            <label className="ui-field-label" htmlFor={id}>
                 {label}
             </label>
 
             <div className="flex gap-2">
                 <select
                     aria-label="Country code"
-                    className="shadow border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white"
+                    className="ui-input max-w-34 px-3"
                     disabled={disabled}
                     onChange={handleCountryCodeChange}
                     value={countryCode}
@@ -69,7 +69,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
                 </select>
 
                 <input
-                    className="flex-1 shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    className="ui-input"
                     disabled={disabled}
                     id={id}
                     inputMode="numeric"

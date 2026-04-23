@@ -179,10 +179,10 @@ export default function OrderForm() {
       </div>
 
       <div className="flex items-center gap-3 text-sm font-medium">
-        <span className={`rounded-full px-3 py-1 ${step === 1 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+        <span className={`rounded-full px-3 py-1 ${step === 1 ? 'bg-accent text-white' : 'bg-slate-100 text-slate-500'}`}>
           1. Información general
         </span>
-        <span className={`rounded-full px-3 py-1 ${step === 2 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+        <span className={`rounded-full px-3 py-1 ${step === 2 ? 'bg-accent text-white' : 'bg-slate-100 text-slate-500'}`}>
           2. Productos
         </span>
       </div>
@@ -472,7 +472,7 @@ export default function OrderForm() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-accent hover:text-accent"
             >
               Regresar
             </button>
